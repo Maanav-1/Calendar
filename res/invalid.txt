@@ -1,0 +1,22 @@
+create calendar --name "Strategy Games" --timezone America/New_York
+use calendar --name "Strategy Games"
+create event "Test" from 2026-01-01T10:00 to 2026-01-01T11:00
+print events on 2026-01-01
+create calendar --name "Strategy Games" --timezone America/New_York
+use calendar --name "Strategy Games"
+create event "Monopoly Game" from 2025-12-01T09:00 to 2025-12-01T10:00
+create calendar --name "Strategy Games" --timezone Europe/Paris
+create calendar --name "Another Cal" --timezone Invalid/Timezone
+use calendar --name "NonExistentCalendar"
+edit calendar --name "Strategy Games" --property name "Strategy Games"
+edit calendar --name "Strategy Games" --property timezone Invalid/Zone
+edit calendar --name "Strategy Games" --property non-existent-prop "value"
+edit calendar --name "NonExistentCalendar" --property name "New Name"
+create calendar --name "Quick Games" --timezone Asia/Kolkata
+copy event "Monopoly Game" on 2025-12-01T09:00 --target "Quick Games"
+copy events on 2025-12-01 --target to 2026-01-01
+copy events between 2025-12-01 and 2025-12-05 --target "Strategy Games" to 2026-01-08
+copy events on 2025-12-01 --target "MissingCal" to 2026-01-08
+copy event "Missing Event" on 2025-12-01T09:00 --target "Strategy Games" to 2026-01-01T08:30
+export cal no_extension
+export cal file.invalid_ext

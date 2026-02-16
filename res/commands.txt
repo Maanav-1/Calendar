@@ -1,0 +1,20 @@
+create calendar --name "Strategy Games" --timezone America/New_York
+use calendar --name "Strategy Games"
+create event "Chess Session" from 2025-12-01T09:00 to 2025-12-01T10:00
+create event "TicTacToe Rounds" from 2025-12-02T14:00 to 2025-12-02T15:00 repeats TR for 4 times
+create event "Monopoly Lunch" on 2025-12-03
+create calendar --name "Quick Games" --timezone Asia/Kolkata
+use calendar --name "Quick Games"
+edit calendar --name "Strategy Games" --property name "Tournament Calendar"
+edit calendar --name "Tournament Calendar" --property timezone Europe/Paris
+use calendar --name "Tournament Calendar"
+copy event "Chess Session" on 2025-12-01T15:00 --target "Quick Games" to 2026-01-01T08:30
+use calendar --name "Quick Games"
+copy events on 2025-12-03 --target "Tournament Calendar" to 2026-01-05
+copy events between 2025-12-04 and 2025-12-11 --target "Quick Games" to 2026-01-19
+use calendar --name "Tournament Calendar"
+export cal tournament_schedule.csv
+export cal tournament_schedule.ical
+print events on 2025-12-01
+edit event subject "Chess Session" from 2025-12-01T15:00 to 2025-12-01T16:00 with "FourInRow Practice"
+exit
