@@ -11,10 +11,10 @@ This document details the commands for calendar management and event copying.
 From the project root run:
 
 ```
-./gradlew clean build
+./gradlew clean jar
 ````
 
-This will compile the project, run tests, and produce jars in `build/libs/`.
+This will compile the project and produce jars in `build/libs/`. Run the tests with `./gradlew test`.
 
 -----
 

@@ -22,10 +22,13 @@ A desktop calendar in plain Java with a Swing month view, an interactive command
 ## How it works
 
 ```mermaid
-flowchart LR
-  CLI[Console or script file] --> CC[CalendarController] --> CMD[Command classes] --> M[CalendarManager / CalendarModel]
-  GUI[CalendarFrame, EventDialog] -->|Features interface| GC[CalendarGuiController] --> M
-  CMD --> EX[ExporterFactory: CSV or iCal]
+flowchart TB
+    CLI["Console or script file"] --> CC["CalendarController"]
+    GUI["CalendarFrame, EventDialog"] -->|"Features interface"| GC["CalendarGuiController"]
+    CC --> CMD["Command classes"]
+    CMD --> EX["ExporterFactory:<br/>CSV or iCal"]
+    CMD --> M["CalendarManager / CalendarModel"]
+    GC --> M
 ```
 
 - **Two controllers, one model.** `CalendarRunner` picks the GUI or text stack from the arguments. The model has no knowledge of either.
@@ -36,7 +39,7 @@ flowchart LR
 
 ## Run it
 
-Needs Java 11 or newer. The Gradle 8.14 wrapper is included. On macOS or Linux, use `sh gradlew` in place of `./gradlew`, because the script is not marked executable. In Windows Command Prompt, use `gradlew`.
+Needs Java 11 to 24. The Gradle 8.14 wrapper is included, and it does not support Java 25. On macOS or Linux, use `sh gradlew` in place of `./gradlew`, because the script is not marked executable. In Windows Command Prompt, use `gradlew`.
 
 ```bash
 # GUI: with no arguments the app opens with a default "Personal" calendar
